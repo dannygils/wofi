@@ -1,0 +1,8 @@
+# Appearance only. Super+R runs "wofi --show drun" (see hyprland.conf).
+width=560
+height=478
+prompt=Search apps
+allow_images=true
+image_size=28
+hide_scroll=true
+gtk_dark=true

@@ -1,0 +1,82 @@
+/* Matches ~/.config/waybar/style.css: same palette, glass and font.
+   GTK3 CSS, not web CSS. */
+
+@define-color glass    #16161f;
+@define-color raised   #242233;
+@define-color text     #dcd9ec;
+@define-color muted    #8f8bab;
+@define-color lavender #b9a5ec;
+@define-color slate    #8fa3dc;
+@define-color ink      #14131c;
+
+* {
+  font-family: "Inter", "Roboto";
+  font-size: 15px;
+}
+
+/* The glass is drawn on #outer-box so the corners stay transparent */
+window {
+  background: transparent;
+}
+
+#outer-box {
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, alpha(@raised, 0.92), alpha(@glass, 0.92));
+  border: 1px solid alpha(@lavender, 0.2);
+}
+
+#input {
+  margin-bottom: 12px;
+  padding: 9px 14px;
+  border: 1px solid alpha(@lavender, 0.18);
+  border-radius: 999px;
+  background: alpha(@glass, 0.6);
+  box-shadow: none;
+  color: @text;
+  caret-color: @lavender;
+}
+
+#input:focus {
+  border-color: alpha(@lavender, 0.55);
+}
+
+#input image {
+  color: @muted;
+}
+
+#scroll,
+#inner-box {
+  background: transparent;
+  border: none;
+}
+
+#entry {
+  margin: 1px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: transparent;
+  outline: none;
+}
+
+#entry:hover {
+  background: alpha(@lavender, 0.14);
+}
+
+/* Same highlight as the active workspace */
+#entry:selected {
+  background: linear-gradient(90deg, @lavender, @slate);
+}
+
+#img {
+  margin-right: 12px;
+}
+
+#text {
+  color: @text;
+}
+
+#text:selected {
+  color: @ink;
+  font-weight: 600;
+}
